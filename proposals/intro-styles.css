@@ -1,0 +1,250 @@
+/* ========================================
+   ANIMATED INTRODUCTION STYLES
+   ======================================== */
+
+.intro-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.intro-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    }
+
+    33% {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #ffd3a5 100%);
+    }
+
+    66% {
+        background: linear-gradient(135deg, #ffd3a5 0%, #fd6585 50%, #667eea 100%);
+    }
+}
+
+/* Animated gradient orbs */
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 20s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 107, 157, 0.8), transparent);
+    top: -200px;
+    left: -200px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(196, 69, 105, 0.8), transparent);
+    bottom: -150px;
+    right: -150px;
+    animation-delay: 5s;
+}
+
+.orb-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(255, 194, 209, 0.8), transparent);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 10s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(100px, -100px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-100px, 100px) scale(0.9);
+    }
+}
+
+/* Intro content */
+.intro-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.intro-text {
+    position: absolute;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.8) translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.intro-text.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.intro-text.hide {
+    opacity: 0;
+    transform: scale(1.2) translateY(-30px);
+}
+
+.intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    margin: 0;
+    padding: 0 2rem;
+    line-height: 1.2;
+}
+
+.intro-subtitle {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 1.4rem);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.95);
+    margin-top: 1rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.highlight-text {
+    background: linear-gradient(45deg, #fff, #ffd3a5, #fff);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease infinite;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.heart-burst-intro {
+    font-size: 6rem;
+    margin-top: 2rem;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    10%,
+    30% {
+        transform: scale(1.1);
+    }
+
+    20%,
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* Floating hearts in intro */
+.intro-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .intro-title {
+        font-size: clamp(1.8rem, 6vw, 2.2rem);
+        padding: 0 1rem;
+    }
+
+    .intro-subtitle {
+        font-size: clamp(1.1rem, 4vw, 1.3rem);
+    }
+
+    .heart-burst-intro {
+        font-size: 4rem;
+    }
+
+    .gradient-orb {
+        filter: blur(60px);
+    }
+
+    .orb-1 {
+        width: 300px;
+        height: 300px;
+    }
+
+    .orb-2 {
+        width: 250px;
+        height: 250px;
+    }
+
+    .orb-3 {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .intro-title {
+        font-size: clamp(1.5rem, 7vw, 1.8rem);
+    }
+
+    .intro-subtitle {
+        font-size: clamp(1rem, 4vw, 1.2rem);
+    }
+
+    .heart-burst-intro {
+        font-size: 3rem;
+    }
+
+    .gradient-orb {
+        filter: blur(40px);
+    }
+}

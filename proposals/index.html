@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <meta name="description" content="A special Valentine's Day proposal">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Start Experience Button -->
+    <div id="startScreen" class="start-screen">
+        <div class="start-content">
+            <h1 class="start-title">A Special Message For You 💕</h1>
+            <p class="start-subtitle">Click below to begin this romantic journey</p>
+            <button id="startBtn" class="start-button">
+                <span>Start Experience</span>
+                <div class="heart-icon">❤️</div>
+            </button>
+        </div>
+        <div class="floating-hearts-bg"></div>
+    </div>
+
+    <!-- Animated Introduction -->
+    <div id="introContainer" class="intro-container hidden">
+        <canvas id="intro3DCanvas" class="intro-3d-canvas"></canvas>
+        <div class="intro-background">
+            <!-- Animated gradient background -->
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <div class="intro-content">
+            <!-- Animated text sequence -->
+            <div class="intro-text" id="introText1">
+                <h1 class="intro-title">Hey there...</h1>
+            </div>
+
+            <div class="intro-text" id="introText2">
+                <h1 class="intro-title">I have something special to tell you</h1>
+            </div>
+
+            <div class="intro-text" id="introText3">
+                <h1 class="intro-title">Every moment with you</h1>
+                <p class="intro-subtitle">feels like magic ✨</p>
+            </div>
+
+            <div class="intro-text" id="introText4">
+                <h1 class="intro-title">You make my world brighter</h1>
+                <p class="intro-subtitle">and my heart fuller 💕</p>
+            </div>
+
+            <div class="intro-text" id="introText5">
+                <h1 class="intro-title">So...</h1>
+            </div>
+
+            <div class="intro-text" id="introText6">
+                <h1 class="intro-title highlight-text">Will You Be My Valentine?</h1>
+                <div class="heart-burst-intro">❤️</div>
+            </div>
+        </div>
+
+        <!-- Floating hearts for intro -->
+        <div class="intro-hearts"></div>
+
+        <!-- Background Music for Introduction -->
+        <audio id="introMusic" loop>
+            <!-- Add your romantic background music here -->
+            <!-- <source src="assets/romantic-music.mp3" type="audio/mpeg"> -->
+        </audio>
+
+        <!-- Skip button -->
+        <button id="skipBtn" class="skip-button">Skip →</button>
+    </div>
+
+    <!-- Main Website Content -->
+    <main id="mainContent" class="main-content hidden">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <canvas id="hero3DCanvas" class="hero-3d-canvas"></canvas>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Will You</span>
+                    <span class="title-line highlight">Be My Valentine?</span>
+                </h1>
+                <p class="hero-subtitle">This Valentine's Day, I want to make it official</p>
+                <div class="heart-burst"></div>
+            </div>
+        </section>
+
+        <!-- Message Section -->
+        <section class="message-section">
+            <div class="container">
+                <div class="message-card">
+                    <div class="card-icon">💌</div>
+                    <h2>My Dearest Love</h2>
+                    <p class="message-text">
+                        From the moment I met you, my life changed in the most beautiful way.
+                        Your smile lights up my darkest days, your laughter is my favorite melody,
+                        and your presence makes every moment magical.
+                    </p>
+                    <p class="message-text">
+                        You are my best friend, my confidant, my inspiration, and my greatest adventure.
+                        With you, I've found a love I never knew existed – pure, genuine, and infinite.
+                    </p>
+                    <p class="message-text">
+                        This Valentine's Day, I want to celebrate us and everything we mean to each other.
+                        You deserve all the love in the world, and I promise to give you mine, today and always.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reasons Section -->
+        <section class="reasons-section">
+            <div class="container">
+                <h2 class="section-title">Why I Love You</h2>
+                <div class="reasons-grid">
+                    <div class="reason-card">
+                        <div class="reason-icon">✨</div>
+                        <h3>Your Beautiful Soul</h3>
+                        <p>Your kindness and compassion inspire me every day</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">😊</div>
+                        <h3>Your Smile</h3>
+                        <p>It brightens my world and makes everything better</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">💫</div>
+                        <h3>Your Dreams</h3>
+                        <p>Your ambition and passion motivate me to be better</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">🌟</div>
+                        <h3>Your Uniqueness</h3>
+                        <p>Everything about you is perfectly, wonderfully you</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">❤️</div>
+                        <h3>Your Love</h3>
+                        <p>The way you love me makes me the luckiest person alive</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon">🌹</div>
+                        <h3>Your Everything</h3>
+                        <p>Every little thing about you makes me fall deeper in love</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section">
+            <div class="container">
+                <h2 class="section-title">Our Beautiful Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>The First Moment</h3>
+                            <p>When our eyes first met, I knew you were special</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>Getting to Know You</h3>
+                            <p>Every conversation revealed another reason to fall for you</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>Falling in Love</h3>
+                            <p>I realized you were the one I'd been waiting for</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>This Moment</h3>
+                            <p>Where I ask you to be mine, forever</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-card">
+                    <img src="assets/decorative-hearts.png" alt="Hearts" class="cta-hearts">
+                    <h2 class="cta-title">So, My Love...</h2>
+                    <p class="cta-text">Will you make this Valentine's Day the beginning of our forever?</p>
+                    <div class="cta-question">Will You Be My Valentine?</div>
+                    <div class="cta-buttons">
+                        <button class="cta-btn yes-btn" id="yesBtn">Yes! 💕</button>
+                        <button class="cta-btn maybe-btn" id="maybeBtn">Let me think... 💭</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ for the most amazing person in the world</p>
+            <p class="footer-date">Valentine's Day 2026</p>
+        </footer>
+    </main>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicControl">
+        <button id="musicToggle" class="music-toggle">
+            <span class="music-icon playing">🎵</span>
+            <span class="music-icon paused">🔇</span>
+        </button>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <!-- Note: You'll need to add your own romantic background music file -->
+        <!-- <source src="assets/romantic-music.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <!-- Floating Hearts Animation -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Celebration Modal -->
+    <div id="celebrationModal" class="celebration-modal hidden">
+        <div class="celebration-content">
+            <div class="celebration-hearts">
+                <div class="big-heart">❤️</div>
+                <div class="sparkles">✨✨✨</div>
+            </div>
+            <h2 class="celebration-title">You've Made Me The Happiest! 💕</h2>
+            <p class="celebration-text">I can't wait to create countless beautiful memories with you!</p>
+            <p class="celebration-text">Happy Valentine's Day, my love! ❤️</p>
+            <button class="celebration-close" id="closeModal">Close</button>
+        </div>
+    </div>
+
+    <script src="three-animations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
